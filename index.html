@@ -1368,9 +1368,7 @@ $('#form').addEventListener('submit',async e=>{
   const addr=PK?`${PICKUP.nom} · ${PICKUP.adresse}`:`${d.adresse}, ${d.code_postal} ${d.commune}`;
   const sz=splitSize(size), tel=fmtTel(d.telephone), recep=PK?'Retrait au point de collecte':'Livraison à domicile';
   const btn=$('#submit'); btn.disabled=true; btn.firstChild.textContent='Envoi en cours…';
-  /* WhatsApp s'ouvre dans un nouvel onglet dès le clic (sinon le téléphone le bloque) ; le site garde l'écran avec les infos de virement */
   let waWin=null;
-  if(LIVE&&WA_SHOP){ try{ waWin=window.open('','_blank'); if(waWin){ waWin.document.write('<meta name="viewport" content="width=device-width"><p style="font:15px Helvetica,Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;text-align:center;margin-top:42vh;color:#1B1814">Maison Taleb<br><small style="letter-spacing:0;text-transform:none;color:#7D7468">Ouverture de WhatsApp…</small></p>'); } }catch(x){ waWin=null; } }
 
   /* ① numéro de commande : Google Sheets (1, 2, 3…), qui enregistre aussi la commande et envoie les e-mails */
   let num='', viaSheet=false;
