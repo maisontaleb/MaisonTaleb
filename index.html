@@ -1368,6 +1368,9 @@ $('#form').addEventListener('submit',async e=>{
   const addr=PK?`${PICKUP.nom} · ${PICKUP.adresse}`:`${d.adresse}, ${d.code_postal} ${d.commune}`;
   const sz=splitSize(size), tel=fmtTel(d.telephone), recep=PK?'Retrait au point de collecte':'Livraison à domicile';
   const btn=$('#submit'); btn.disabled=true; btn.firstChild.textContent='Envoi en cours…';
+  /* WhatsApp s'ouvre dans un nouvel onglet dès le clic (sinon le téléphone le bloque) ; le site garde l'écran avec les infos de virement */
+  let waWin=null;
+  if(LIVE&&WA_SHOP){ try{ waWin=window.open('','_blank'); if(waWin){ waWin.document.write('<meta name="viewport" content="width=device-width"><p style="font:15px Helvetica,Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;text-align:center;margin-top:42vh;color:#1B1814">Maison Taleb<br><small style="letter-spacing:0;text-transform:none;color:#7D7468">Ouverture de WhatsApp…</small></p>'); } }catch(x){ waWin=null; } }
 
   /* ① numéro de commande : Google Sheets (1, 2, 3…), qui enregistre aussi la commande et envoie les e-mails */
   let num='', viaSheet=false;
@@ -1394,10 +1397,7 @@ $('#form').addEventListener('submit',async e=>{
     for(let i=0;i<2&&!sent;i++){ try{ const r=await fetch('https://formsubmit.co/ajax/'+ORDER_EMAIL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)}); const jj=await r.json().catch(()=>({})); sent=r.ok&&String(jj.success)==='true'; }catch(x){} }
   }
   btn.disabled=false; btn.firstChild.textContent='Commander avec obligation de paiement';
-  if(!sent){
-    const mb=enc(`Commande ${num}\n${p0.name} · ${size} · ${total} €\n${d.prenom} ${d.nom}\n${d.email} · ${tel}\n${addr}\n${d.remarque||''}`);
-    err.innerHTML=`L'envoi automatique n'a pas fonctionné. <a href="mailto:${ORDER_EMAIL}?subject=${enc('Commande '+num)}&body=${mb}">Envoie ta commande par e-mail en un clic</a>, elle sera bien prise en compte.`; return;
-  }
+  /* même si l'e-mail n'a pas pu partir, la commande continue : écran de confirmation + WhatsApp */
 
   /* ③ écran « Plus qu'une étape » */
   $('#prev').hidden=LIVE; $('#dName').textContent=d.prenom; $('#dNum').textContent=num; $('#dItem').textContent=`${p0.name} · ${size}`; $('#dPrice').textContent=p0.price+' €'; $('#dTotal').textContent=total+' €'; $('#dAddr').textContent=addr; $('#dAddrL').textContent=PK?'Point de collecte':'Livraison à'; $('#dShipL').textContent=PK?'Retrait au point de collecte':'Livraison Maison Taleb'; $('#dShip').textContent=PK?'Offert':SHIP_FEE+' €'; $('#dRestL').textContent=PK?'À payer au retrait':'À payer à la remise'; $('#dAco').textContent=ACOMPTE+' €'; $('#dRest').textContent=reste+' €';
@@ -1411,7 +1411,9 @@ $('#form').addEventListener('submit',async e=>{
   if(WA_SHOP){
     const lk=(SITE_URL&&p0.id!=='compose')?`\n${SITE_URL.replace(/\/$/,'')}/p/${p0.id}.html`:'';
     const m=`Bonjour Maison Taleb, je souhaite réserver cet ensemble.\n\n*DEMANDE DE PRÉCOMMANDE N° ${num}*${lk}\n*Statut : en attente de l'acompte*\n━━━━━━━━━━\n*Ensemble*\n${p0.name}\n${size}\n\n*Réception*\n${recep}\n${PK?PICKUP.nom+' · '+PICKUP.adresse:addr}\n\n*Montant*\nEnsemble : ${p0.price} €\nLivraison : ${PK?'offerte':SHIP+' €'}\n*Total : ${total} €*\nAcompte à verser : ${ACOMPTE} €\nSolde à la remise : ${reste} €\nCommunication du virement : *${comm}*\n\n*Client*\n${d.prenom} ${d.nom}\n${tel}\n${d.email}`+(d.remarque?`\nRemarque : ${d.remarque}`:'')+`\n\n_Cette commande sera confirmée à réception de l'acompte de ${ACOMPTE} €._`;
-    const wb=$('#waBtn'); wb.href='https://wa.me/'+WA_SHOP.replace(/\D/g,'')+'?text='+enc(m); wb.hidden=false; }
+    const wb=$('#waBtn'); wb.href='https://wa.me/'+WA_SHOP.replace(/\D/g,'')+'?text='+enc(m); wb.hidden=false;
+    if(waWin){ try{ waWin.location.href=wb.href; }catch(x){} } }
+  else if(waWin){ try{ waWin.close(); }catch(x){} }
   $('#co').scrollTop=0; f.reset(); updMode();
 });
 /* boutons Copier */
