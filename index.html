@@ -557,6 +557,36 @@ html:is([data-theme="beige"],[data-theme="olive"],[data-theme="marine"],[data-th
 .done .pqr #qrBox svg rect{fill:#fff!important}
 .pqr figcaption{font-size:11px;color:var(--muted);margin-top:8px;max-width:150px}
 .qrtog{display:none}
+/* ===== Panier ===== */
+.cartBtn{background:none;border:0;cursor:pointer;font:inherit;letter-spacing:inherit;color:inherit;display:inline-flex;align-items:center;gap:8px;padding:0}
+.cartBtn b{min-width:19px;height:19px;border-radius:10px;background:var(--ink);color:var(--ivory);font-size:10px;font-weight:500;display:inline-grid;place-items:center;padding:0 5px;letter-spacing:0}
+.cartBtn b.z{background:transparent;color:inherit;border:1px solid currentColor}
+.cartBtn.bump b{animation:cbump .5s var(--ease)}@keyframes cbump{40%{transform:scale(1.35)}}
+#cartOv{position:fixed;inset:0;background:rgba(20,18,16,.45);z-index:80;opacity:0;pointer-events:none;transition:opacity .4s}
+#cartOv.on{opacity:1;pointer-events:auto}
+#cart{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--ivory);z-index:81;transform:translateX(102%);transition:transform .55s var(--ease);display:flex;flex-direction:column;color:var(--ink)}
+#cart.on{transform:none}
+#cart .ch{display:flex;justify-content:space-between;align-items:center;padding:22px 24px;border-bottom:1px solid var(--line)}
+#cart .ch h3{font-family:var(--serif);font-weight:400;font-size:26px;margin:0}
+#cart .cl{flex:1;overflow:auto;padding:4px 24px}
+#cart .ci{display:grid;grid-template-columns:72px 1fr auto;gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+#cart .ci img{width:72px;height:90px;object-fit:contain;background:#F2EEE7;mix-blend-mode:multiply}
+#cart .ci .n{font-size:14px;line-height:1.35}#cart .ci .m{font-size:12px;color:var(--muted);margin-top:4px}
+#cart .ci .rm{background:none;border:0;padding:0;margin-top:8px;font:inherit;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-decoration:underline;cursor:pointer}
+#cart .ci .pr{font-family:var(--serif);font-size:18px}
+#cart .empty{padding:40px 0;color:var(--muted);text-align:center;line-height:1.6}
+#cart .cf{padding:18px 24px 24px;border-top:1px solid var(--line)}
+#cart .cf .row{display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px}
+#cart .cf .row.t{font-family:var(--serif);font-size:22px;margin:4px 0 14px}
+#cart .cf .note{font-size:12px;color:var(--muted);margin:0 0 16px;line-height:1.5}
+#cart .cf .more{display:block;width:100%;margin-top:12px;background:none;border:0;font:inherit;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);text-decoration:underline;cursor:pointer;padding:6px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,140%);z-index:90;background:var(--ink);color:var(--ivory);padding:14px 16px 14px 20px;display:flex;gap:16px;align-items:center;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.18);transition:transform .5s var(--ease);max-width:calc(100% - 28px)}
+#toast.on{transform:translate(-50%,0)}
+#toast{width:min(420px,calc(100% - 28px));justify-content:space-between}#toast span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc-line>span:last-child{white-space:nowrap}
+#toast button{background:var(--ivory);color:var(--ink);border:0;padding:9px 12px;font:inherit;font-size:11px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+.rc-items .rc-item{padding:14px 0}.rc-items .rc-item img{width:64px;height:80px}.rc-items .rc-item{grid-template-columns:64px 1fr auto}
+@media (max-width:900px){.bar nav.right{display:flex!important;order:2;margin-left:auto;margin-right:20px}.bar nav.right .langs{display:none}}
 @media (max-width:700px),(pointer:coarse){.pqr{display:none}.pay-grid{grid-template-columns:1fr}.prow{grid-template-columns:96px 1fr auto}
   .qrtog{display:block;margin-top:14px;background:none;border:1px solid var(--line);padding:11px 14px;width:100%;font:inherit;font-size:12px;letter-spacing:.06em;color:var(--ink);cursor:pointer}
   .pay.showqr .pqr{display:block;margin-top:14px}.pay.showqr .pqr figcaption{max-width:none}}
@@ -688,12 +718,26 @@ html:is([data-theme="beige"],[data-theme="olive"],[data-theme="marine"],[data-th
 
 <div class="cur"></div><div class="cur2"></div>
 
+<div id="cartOv"></div>
+<aside id="cart" aria-hidden="true" aria-label="Panier">
+  <div class="ch"><h3>Ton panier</h3><button type="button" class="caps link" id="cartClose">Fermer</button></div>
+  <div class="cl" id="cartList"></div>
+  <div class="cf" id="cartFoot">
+    <div class="row"><span>Sous-total</span><span id="cartSub">0 €</span></div>
+    <div class="row"><span>Acompte à verser</span><span id="cartAco">0 €</span></div>
+    <div class="row t"><span>Total</span><span id="cartTot">0 €</span></div>
+    <p class="note">Livraison 10 € ou retrait gratuit au point de collecte, à choisir à l'étape suivante. Acompte de 50 € par pièce, le reste à la remise.</p>
+    <button type="button" class="buy caps" id="cartGo"><span>Commander</span></button>
+    <button type="button" class="more" id="cartMore">Continuer mes achats</button>
+  </div>
+</aside>
+<div id="toast" role="status" aria-live="polite"><span id="toastTxt">Ajouté au panier</span><button type="button" id="toastGo">Voir le panier</button></div>
 <header class="top" id="top">
   <div class="preo caps" id="preoBar">Précommandes ouvertes · Série limitée</div>
   <div class="bar">
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
     <a class="logo" href="#" aria-label="Maison Taleb, accueil"><img src="img/1fb25df307.png" alt=""><span>MAISON TALEB</span></a>
-    <nav class="caps right"><span class="langs" role="group" aria-label="Langue"><button type="button" data-l="fr">FR</button><button type="button" data-l="en">EN</button><button type="button" data-l="nl">NL</button></span></nav>
+    <nav class="caps right"><button type="button" class="cartBtn caps" id="cartBtn" aria-label="Panier">Panier <b id="cartN" class="z">0</b></button><span class="langs" role="group" aria-label="Langue"><button type="button" data-l="fr">FR</button><button type="button" data-l="en">EN</button><button type="button" data-l="nl">NL</button></span></nav>
   </div>
 </header>
 <nav id="menu" aria-label="Menu">
@@ -793,7 +837,7 @@ html:is([data-theme="beige"],[data-theme="olive"],[data-theme="marine"],[data-th
         <div class="cblk"><div class="clab"><span class="caps">Taille du haut</span><b id="clSize">M</b></div><div class="sizes" id="cSizes"></div></div>
         <div class="cblk"><div class="clab"><span class="caps">Taille du bas</span><b id="clSize2">M</b></div><div class="sizes" id="cSizes2"></div></div>
         <div class="ctot"><span>Total</span><b id="cTotal"></b></div>
-        <button type="button" class="buy cbuy" id="cBuy">Précommander ma composition</button>
+        <button type="button" class="buy cbuy" id="cBuy">Ajouter ma composition au panier</button>
         <p class="gnote" style="margin-top:14px">Choisis une, deux ou trois pièces. Livraison 10 €.</p>
       </div>
     </div>
@@ -857,7 +901,7 @@ html:is([data-theme="beige"],[data-theme="olive"],[data-theme="marine"],[data-th
       <div class="sizes" id="sSizes" role="group" aria-label="Taille du haut"></div>
       <p class="label caps"><span>Taille du bas</span><span id="sSizeTxt2" style="color:var(--muted)">M</span></p>
       <div class="sizes" id="sSizes2" role="group" aria-label="Taille du bas"></div>
-      <button class="buy caps" id="sBuy" type="button"><span>Précommander</span></button>
+      <button class="buy caps" id="sBuy" type="button"><span>Ajouter au panier</span></button>
       <p class="note" id="sNote"></p>
       <div class="care-pill" id="sCare" hidden><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M2 4l3.2 16.5c.2 1 1 1.5 2 1.5h17.6c1 0 1.8-.5 2-1.5L30 4" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M3.5 9c2.2 0 2.2 1.6 4.4 1.6S10.1 9 12.3 9s2.2 1.6 4.4 1.6S18.9 9 21.1 9s2.2 1.6 4.4 1.6S27.7 9 28.6 9" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="16" y="19.2" text-anchor="middle" font-size="7.2" font-family="Jost,Arial,sans-serif" fill="currentColor">30</text></svg><span id="sCareTxt"></span></div>
       <ul class="trust"><li>Livraison 10 € ou retrait gratuit</li><li>14 jours pour changer d'avis</li><li>Série limitée</li></ul></div>
@@ -874,7 +918,7 @@ html:is([data-theme="beige"],[data-theme="olive"],[data-theme="marine"],[data-th
   <div class="co-grid" id="coForm">
     <aside class="recap">
       <p class="caps" style="color:var(--muted)">Ta précommande</p>
-      <div class="rc-item"><img id="rcImg" alt=""><div><p class="rc-name" id="rcName"></p><p class="rc-meta">Taille <span id="rcSize"></span> · Collection 01</p></div><p id="rcPrice" class="serif" style="font-size:20px"></p></div>
+      <div class="rc-items" id="rcItems"></div>
       <div class="rc-line"><span>Sous-total</span><span id="rcSub"></span></div>
       <div class="rc-line"><span id="rcShipL">Livraison Maison Taleb</span><span id="rcShip">10 €</span></div>
       <div class="rc-line rc-total"><span>Total</span><span id="rcTotal"></span></div>
@@ -1171,7 +1215,8 @@ const CS={t:'veste',veste:'noir',haut:'beige',pant:'noir',sT:'M',sB:'M'};
   $('#cBuy').onclick=()=>{ if(!CS.tot)return;
     const first=$$('.cpiece:not(.off) img')[0];
     IMG.compose=first?first.getAttribute('src'):'';
-    cur={id:'compose',name:'Atelier · '+CS.parts.join(' + '),price:CS.tot}; const hasTop=(CS.t!=='none')||!!CS.haut; size=[hasTop?'Haut '+CS.sT:'',CS.pant?'Bas '+CS.sB:''].filter(Boolean).join(' · '); openCo(); };
+    const hasTop=(CS.t!=='none')||!!CS.haut; const csz=[hasTop?'Haut '+CS.sT:'',CS.pant?'Bas '+CS.sB:''].filter(Boolean).join(' · ');
+    addToCart({id:'compose',name:'Atelier · '+CS.parts.join(' + '),price:CS.tot,size:csz,img:IMG.compose||''}); };
 })();
 
 /* ===== Zoom ===== */
@@ -1234,7 +1279,7 @@ function openSheet(id){
     $('#sCols').innerHTML=sib.map(x=>`<button type="button" class="col" data-id="${x.id}" aria-current="${x.id===p.id}"><i style="background:${hex(x)}"></i>${lab(x)}</button>`).join('');
     $$('#sCols .col').forEach(b=>b.onclick=()=>{ if(b.dataset.id!==p.id) openSheet(b.dataset.id); }); }
   const care=(p.care||CARE_DEFAULT).filter(Boolean); $('#sCare').hidden=!care.length; $('#sCareTxt').textContent=care[0]||'';
-  $('#sNote').textContent=`Rien à payer maintenant · acompte de ${ACOMPTE} € par virement, le reste à la livraison`+(PREO.close?` · jusqu'au ${PREO.close}`:'');
+  $('#sNote').textContent=`Rien à payer maintenant · acompte de ${ACOMPTE} € par pièce, par virement, le reste à la livraison`+(PREO.close?` · jusqu'au ${PREO.close}`:'');
   $('#sAcc').innerHTML=`<details><summary class="caps">Broderies</summary><div class="b"><ul>${p.brod.map(x=>`<li>${x}</li>`).join('')}</ul><p style="margin-top:8px">${p.fil} Broderie point plat, envers propre.</p></div></details>
     ${care.length?`<details><summary class="caps">Conseils d'entretien</summary><div class="b"><ul class="care-list">${care.map(x=>`<li>${x.replace(/[&<>"]/g,'')}</li>`).join('')}</ul><p style="margin-top:8px;color:var(--muted)">En cas de différence, les consignes de l'étiquette cousue dans ton vêtement font foi.</p></div></details>`:''}
     <details><summary class="caps">Livraison et retours</summary><div class="b">Livraison Maison Taleb à domicile, 10 €, ou retrait gratuit au point de collecte. Tu disposes de 14 jours après réception pour changer d'avis.</div></details>`;
@@ -1253,7 +1298,31 @@ function openSheet(id){
 }
 function closeSheet(keepLock){ $('#ov').classList.remove('on'); $('#sheet').classList.remove('on'); $('#sheet').setAttribute('aria-hidden','true'); if(!keepLock)lock(false); if(lastFocus&&!keepLock)lastFocus.focus({preventScroll:true}); }
 $('#sheetClose').onclick=()=>closeSheet(); $('#ov').onclick=()=>closeSheet();
-$('#sBuy').onclick=()=>{ closeSheet(true); openCo(); };
+/* ===== Panier ===== */
+const escC=x=>String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let CART=[]; try{ CART=JSON.parse(localStorage.getItem('mt_cart')||'[]')||[]; if(!Array.isArray(CART))CART=[]; }catch(x){ CART=[]; }
+const saveCart=()=>{ try{ localStorage.setItem('mt_cart',JSON.stringify(CART)); }catch(x){} };
+const cartSub=()=>CART.reduce((a,i)=>a+(+i.price||0),0);
+function renderCart(){
+  const n=CART.length, b=$('#cartN'); b.textContent=n; b.classList.toggle('z',!n);
+  $('#cartList').innerHTML=n?CART.map((i,k)=>`<div class="ci"><img src="${escC(i.img||'')}" alt=""><div><p class="n">${escC(i.name)}</p><p class="m">${escC(i.size)}</p><button type="button" class="rm" data-k="${k}">Retirer</button></div><p class="pr">${i.price} €</p></div>`).join('')
+    :'<p class="empty">Ton panier est vide.<br>Choisis un ensemble ou compose le tien.</p>';
+  $('#cartFoot').hidden=!n; $('#cartSub').textContent=cartSub()+' €'; $('#cartAco').textContent=(ACOMPTE*n)+' €'; $('#cartTot').textContent=cartSub()+' €';
+  $$('#cartList .rm').forEach(x=>x.onclick=()=>{ CART.splice(+x.dataset.k,1); saveCart(); renderCart(); });
+}
+function openCart(){ $('#toast').classList.remove('on'); renderCart(); $('#cartOv').classList.add('on'); $('#cart').classList.add('on'); $('#cart').setAttribute('aria-hidden','false'); lock(true); }
+function closeCart(keep){ $('#cartOv').classList.remove('on'); $('#cart').classList.remove('on'); $('#cart').setAttribute('aria-hidden','true'); if(!keep)lock(false); }
+let toastT=0;
+function addToCart(it){
+  CART.push(Object.assign({uid:Date.now()+Math.random()},it)); saveCart(); renderCart();
+  const cb=$('#cartBtn'); cb.classList.remove('bump'); void cb.offsetWidth; cb.classList.add('bump');
+  $('#toastTxt').textContent=`Ajouté au panier · ${CART.length} pièce${CART.length>1?'s':''}`; $('#toast').classList.add('on'); clearTimeout(toastT); toastT=setTimeout(()=>$('#toast').classList.remove('on'),4500);
+}
+$('#cartBtn').onclick=openCart; $('#cartClose').onclick=()=>closeCart(); $('#cartOv').onclick=()=>closeCart(); $('#cartMore').onclick=()=>closeCart();
+$('#toastGo').onclick=()=>{ $('#toast').classList.remove('on'); openCart(); };
+$('#cartGo').onclick=()=>{ if(!CART.length)return; closeCart(true); openCo(); };
+$('#sBuy').onclick=()=>{ addToCart({id:cur.id,name:cur.name,price:cur.price,size:size,img:IMG[cur.id]||''}); closeSheet(); };
+renderCart();
 
 
 
@@ -1358,16 +1427,16 @@ $('#sBuy').onclick=()=>{ closeSheet(true); openCo(); };
 /* ===== Checkout ===== */
 function updMode(){
   const r=document.querySelector('#form input[name="mode"]:checked'); MODE=r?r.value:'domicile'; const pk=MODE==='retrait';
-  SHIP=pk?0:SHIP_FEE; const p=cur;
+  SHIP=pk?0:SHIP_FEE; const sub=cartSub(), aco=ACOMPTE*CART.length;
   $('#rcShipL').textContent=pk?'Retrait au point de collecte':'Livraison Maison Taleb'; $('#rcShip').textContent=pk?'Gratuit':SHIP_FEE+' €';
-  if(p){ $('#rcTotal').textContent=(p.price+SHIP)+' €'; $('#rcAco').textContent=ACOMPTE+' €'; $('#rcRest').textContent=(p.price+SHIP-ACOMPTE)+' €'; }
+  $('#rcSub').textContent=sub+' €'; $('#rcTotal').textContent=(sub+SHIP)+' €'; $('#rcAco').textContent=aco+' €'; $('#rcRest').textContent=(sub+SHIP-aco)+' €';
+  $('#rcNote').textContent=`Rien à payer sur le site. Ta commande est réservée dès réception de l'acompte de ${aco} €${CART.length>1?` (${ACOMPTE} € par pièce)`:''}.`;
   $('#rcRestL').textContent=pk?'À payer au retrait':'À payer à la livraison'; $('#addrBox').hidden=pk; $('#pickBox').hidden=!pk;
   $('#pickName').textContent=PICKUP.nom; $('#pickAddr').textContent=PICKUP.adresse||"L'adresse exacte t'est envoyée sur WhatsApp.";
 }
 document.querySelectorAll('#form input[name="mode"]').forEach(r=>r.addEventListener('change',updMode));
 function openCo(){
-  const p=cur; $('#rcImg').src=IMG[p.id]; $('#rcName').textContent=p.name; $('#rcSize').textContent=size; $('#rcPrice').textContent=p.price+' €';
-  $('#rcSub').textContent=p.price+' €'; updMode();
+  $('#rcItems').innerHTML=CART.map(i=>`<div class="rc-item"><img src="${escC(i.img||'')}" alt=""><div><p class="rc-name">${escC(i.name)}</p><p class="rc-meta">${escC(i.size)} · Collection 01</p></div><p class="serif" style="font-size:20px">${i.price} €</p></div>`).join(''); updMode();
   $('#coForm').hidden=false; $('#done').hidden=true; $('#err').textContent='';
   $('#co').classList.add('on'); $('#co').setAttribute('aria-hidden','false'); $('#co').scrollTop=0; lock(true);
   try{history.pushState({co:1},'','#commande');}catch(x){}
@@ -1416,7 +1485,12 @@ async function submitOrder(e){
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){err.textContent='Vérifie ton adresse e-mail.';f.email.focus();return;}
   if(intl(d.telephone).length<9){err.textContent='Vérifie ton numéro WhatsApp.';f.telephone.focus();return;}
   err.textContent='';
-  const p0=cur, PK=MODE==='retrait', total=p0.price+SHIP, reste=total-ACOMPTE;
+  const IT=CART.slice(); if(!IT.length){ err.textContent='Ton panier est vide.'; return; }
+  const NA=IT.length, SUB=IT.reduce((x,i)=>x+(+i.price||0),0), ACO=ACOMPTE*NA;
+  const itemsTxt=IT.map(i=>`${i.name} · ${i.size} : ${i.price} €`).join('\n');
+  const itemsShort=IT.map(i=>`${i.name} (${i.size})`).join(' + ');
+  const p0={id:NA===1?IT[0].id:'panier',name:itemsShort,price:SUB}; const size=NA===1?IT[0].size:IT.map(i=>i.size).join(' / ');
+  const PK=MODE==='retrait', total=SUB+SHIP, reste=total-ACO;
   const addr=PK?`${PICKUP.nom} · ${PICKUP.adresse}`:`${d.adresse}, ${d.code_postal} ${d.commune}`;
   const sz=splitSize(size), tel=fmtTel(d.telephone), recep=PK?'Retrait au point de collecte':'Livraison à domicile';
   const btn=$('#submit'); btn.disabled=true; btn.firstChild.textContent='Envoi en cours…';
@@ -1425,25 +1499,25 @@ async function submitOrder(e){
   /* ① numéro de commande : Google Sheets (1, 2, 3…), qui enregistre aussi la commande et envoie les e-mails */
   let num='', viaSheet=false;
   if(APPS_URL){
-    const order={prenom:d.prenom,nom:d.nom,telephone:tel,email:d.email,ensemble:p0.name,tailles:size,taille_haut:sz.h,taille_bas:sz.b,reception:recep,adresse:addr,prix:p0.price,livraison:SHIP,total:total,acompte:ACOMPTE,solde:reste,remarque:d.remarque||''};
+    const order={prenom:d.prenom,nom:d.nom,telephone:tel,email:d.email,ensemble:itemsShort,tailles:size,taille_haut:NA===1?sz.h:'',taille_bas:NA===1?sz.b:'',articles:NA,reception:recep,adresse:addr,prix:p0.price,livraison:SHIP,total:total,acompte:ACO,solde:reste,remarque:d.remarque||''};
     try{ const r=await fetchT(APPS_URL,{method:'POST',body:JSON.stringify(order)},7000); const j=await r.json(); if(j&&j.ok&&j.num){num=String(j.num);viaSheet=true;} }catch(x){}
   }
   if(!num) num=LIVE?provNum():demoNum();
   const comm=`${num} ${d.nom}`.trim();
-  const payTxt=`Bénéficiaire : ${BENEF}\nIBAN : ${IBAN}\nMontant : ${ACOMPTE} €\nCommunication : ${comm}`;
+  const payTxt=`Bénéficiaire : ${BENEF}\nIBAN : ${IBAN}\nMontant : ${ACO} €\nCommunication : ${comm}`;
   const remiseTxt=(PK?`Nous te prévenons dès que ta pièce t'attend au point de collecte`:`Nous te contactons pour fixer le rendez-vous de livraison`)+(PREO.delivery?`, au plus tard le ${PREO.delivery}.`:'.');
-  const msg2=`Bonjour ${d.prenom},\nNous avons bien reçu ta demande de précommande n° ${num}.\n\n*Ton ensemble*\n${p0.name} · ${size}\n\n*Pour confirmer ta pièce, verse l'acompte de ${ACOMPTE} €*\n${payTxt}\n\nMerci d'indiquer exactement cette communication : c'est elle qui nous permet de reconnaître ta commande.\nTa commande sera confirmée dès réception de l'acompte.\n\n*Maison Taleb*`;
+  const msg2=`Bonjour ${d.prenom},\nNous avons bien reçu ta demande de précommande n° ${num}.\n\n*${NA>1?'Tes pièces':'Ton ensemble'}*\n${itemsTxt}\n\n*Pour confirmer ta pièce, verse l'acompte de ${ACO} €*\n${payTxt}\n\nMerci d'indiquer exactement cette communication : c'est elle qui nous permet de reconnaître ta commande.\nTa commande sera confirmée dès réception de l'acompte.\n\n*Maison Taleb*`;
   const wa='https://wa.me/'+intl(d.telephone)+'?text='+enc(msg2);
-  const body3=`Bonjour ${d.prenom},\n\nNous avons bien reçu ton acompte de ${ACOMPTE} €. Ta commande n° ${num} (${p0.name}, ${size}) est confirmée et ta pièce est réservée.\nSolde à régler à la remise : ${reste} €.\n${remiseTxt}\n\nMerci pour ta confiance.\n\nMaison Taleb`;
+  const body3=`Bonjour ${d.prenom},\n\nNous avons bien reçu ton acompte de ${ACO} €. Ta commande n° ${num} (${itemsShort}) est confirmée et ta pièce est réservée.\nSolde à régler à la remise : ${reste} €.\n${remiseTxt}\n\nMerci pour ta confiance.\n\nMaison Taleb`;
   const mail3='mailto:'+d.email+'?subject='+enc(`Maison Taleb · Commande n° ${num} confirmée`)+'&body='+enc(body3);
-  const wa3='https://wa.me/'+intl(d.telephone)+'?text='+enc(`Bonjour ${d.prenom}, ton acompte de ${ACOMPTE} € est bien reçu. Ta commande n° ${num} est confirmée et ta pièce est réservée. Solde à la remise : ${reste} €.\n\nMaison Taleb`);
+  const wa3='https://wa.me/'+intl(d.telephone)+'?text='+enc(`Bonjour ${d.prenom}, ton acompte de ${ACO} € est bien reçu. Ta commande n° ${num} est confirmée et ta pièce est réservée. Solde à la remise : ${reste} €.\n\nMaison Taleb`);
 
   /* ② e-mails de secours (FormSubmit) si Google Sheets n'a pas répondu, sur le vrai site uniquement */
   let sent=!LIVE||viaSheet;
   if(LIVE&&!sent){
-    const auto=`Bonjour ${d.prenom},\n\nTa demande de précommande Maison Taleb est bien reçue. Plus qu'une étape : ta pièce sera réservée dès réception de ton acompte de ${ACOMPTE} €.\n\nCOMMANDE N° ${num}\n${p0.name} · ${size} : ${p0.price} €\n${PK?'Retrait au point de collecte : offert':'Livraison Maison Taleb : '+SHIP+' €'}\nTotal : ${total} €\n${PK?'Point de collecte':'Livraison à'} : ${addr}\n\nTON ACOMPTE DE ${ACOMPTE} €\n${payTxt}\nMerci d'indiquer exactement cette communication : c'est elle qui nous permet de reconnaître ta commande. Le compte est au nom du fondateur de Maison Taleb.\n\nLA SUITE\n1. Dès réception de ton acompte, ta commande est confirmée.\n2. `+(PREO.close?`Les précommandes ferment le ${PREO.close}, puis ton ensemble est préparé.`:`À la clôture des précommandes, ton ensemble est préparé.`)+`\n3. ${remiseTxt}\n4. Le solde de ${reste} € se règle à la remise de ta pièce.\n\nTu disposes de 14 jours après la remise pour changer d'avis : voir les conditions générales de vente sur le site.\nUne question ? Réponds simplement à cet e-mail.\n\nMaison Taleb\nConstruis ton élégance, pièce par pièce.`;
-    const body={'1_ENVOYER_INFOS_VIREMENT_WHATSAPP':wa,'2_ACOMPTE_RECU_EMAIL':mail3,'3_ACOMPTE_RECU_WHATSAPP':wa3,_subject:`Nouvelle commande n° ${num} · ${p0.name} · acompte en attente`,_template:'table',_captcha:'false',_autoresponse:auto,
-      commande:num,statut:"En attente d'acompte",communication_virement:comm,reception:PK?'RETRAIT au point de collecte (gratuit)':'Livraison à domicile ('+SHIP_FEE+' €)',ensemble:p0.name,tailles:size,prix:p0.price+' €',livraison:PK?'Offerte':SHIP+' €',total:total+' €',acompte_virement:ACOMPTE+' €',solde_remise:reste+' €',prenom:d.prenom,nom:d.nom,email:d.email,telephone:tel,adresse:addr,remarque:d.remarque||'-',cgv_acceptees:'oui'};
+    const auto=`Bonjour ${d.prenom},\n\nTa demande de précommande Maison Taleb est bien reçue. Plus qu'une étape : ta pièce sera réservée dès réception de ton acompte de ${ACO} €.\n\nCOMMANDE N° ${num}\n${itemsTxt}\n${PK?'Retrait au point de collecte : offert':'Livraison Maison Taleb : '+SHIP+' €'}\nTotal : ${total} €\n${PK?'Point de collecte':'Livraison à'} : ${addr}\n\nTON ACO DE ${ACO} €\n${payTxt}\nMerci d'indiquer exactement cette communication : c'est elle qui nous permet de reconnaître ta commande. Le compte est au nom du fondateur de Maison Taleb.\n\nLA SUITE\n1. Dès réception de ton acompte, ta commande est confirmée.\n2. `+(PREO.close?`Les précommandes ferment le ${PREO.close}, puis ton ensemble est préparé.`:`À la clôture des précommandes, ton ensemble est préparé.`)+`\n3. ${remiseTxt}\n4. Le solde de ${reste} € se règle à la remise de ta pièce.\n\nTu disposes de 14 jours après la remise pour changer d'avis : voir les conditions générales de vente sur le site.\nUne question ? Réponds simplement à cet e-mail.\n\nMaison Taleb\nConstruis ton élégance, pièce par pièce.`;
+    const body={'1_ENVOYER_INFOS_VIREMENT_WHATSAPP':wa,'2_ACOMPTE_RECU_EMAIL':mail3,'3_ACOMPTE_RECU_WHATSAPP':wa3,_subject:`Nouvelle commande n° ${num} · ${NA>1?NA+' pièces':p0.name} · acompte en attente`,_template:'table',_captcha:'false',_autoresponse:auto,
+      commande:num,statut:"En attente d'acompte",communication_virement:comm,reception:PK?'RETRAIT au point de collecte (gratuit)':'Livraison à domicile ('+SHIP_FEE+' €)',ensemble:itemsShort,tailles:size,prix:SUB+' €',livraison:PK?'Offerte':SHIP+' €',total:total+' €',acompte_virement:ACO+' €',solde_remise:reste+' €',prenom:d.prenom,nom:d.nom,email:d.email,telephone:tel,adresse:addr,remarque:d.remarque||'-',cgv_acceptees:'oui'};
     /* envoyé en arrière-plan : l'écran suivant s'affiche tout de suite */
     const fsGo=()=>fetchT('https://formsubmit.co/ajax/'+ORDER_EMAIL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)},12000).then(r=>r.json().catch(()=>({}))).then(j=>String(j.success)==='true').catch(()=>false);
     fsGo().then(ok=>{ if(!ok) setTimeout(fsGo,3000); });
@@ -1452,10 +1526,10 @@ async function submitOrder(e){
   /* même si l'e-mail n'a pas pu partir, la commande continue : écran de confirmation + WhatsApp */
 
   /* ③ écran « Plus qu'une étape » */
-  $('#prev').hidden=LIVE; $('#dName').textContent=d.prenom; $('#dNum').textContent=num; $('#dItem').textContent=`${p0.name} · ${size}`; $('#dPrice').textContent=p0.price+' €'; $('#dTotal').textContent=total+' €'; $('#dAddr').textContent=addr; $('#dAddrL').textContent=PK?'Point de collecte':'Livraison à'; $('#dShipL').textContent=PK?'Retrait au point de collecte':'Livraison Maison Taleb'; $('#dShip').textContent=PK?'Offert':SHIP_FEE+' €'; $('#dRestL').textContent=PK?'À payer au retrait':'À payer à la remise'; $('#dAco').textContent=ACOMPTE+' €'; $('#dRest').textContent=reste+' €';
-  $('#pBen').textContent=BENEF; $('#pIban').textContent=IBAN; $('#pAmt').textContent=ACOMPTE+' €'; $('#pAmt2').textContent=ACOMPTE+' €'; $('#pCom').textContent=comm;
+  $('#prev').hidden=LIVE; $('#dName').textContent=d.prenom; $('#dNum').textContent=num; $('#dItem').textContent=NA>1?`${NA} pièces : ${itemsShort}`:`${IT[0].name} · ${IT[0].size}`; $('#dPrice').textContent=SUB+' €'; $('#dTotal').textContent=total+' €'; $('#dAddr').textContent=addr; $('#dAddrL').textContent=PK?'Point de collecte':'Livraison à'; $('#dShipL').textContent=PK?'Retrait au point de collecte':'Livraison Maison Taleb'; $('#dShip').textContent=PK?'Offert':SHIP_FEE+' €'; $('#dRestL').textContent=PK?'À payer au retrait':'À payer à la remise'; $('#dAco').textContent=ACO+' €'; $('#dRest').textContent=reste+' €';
+  $('#pBen').textContent=BENEF; $('#pIban').textContent=IBAN; $('#pAmt').textContent=ACO+' €'; $('#pAmt2').textContent=ACO+' €'; $('#pCom').textContent=comm;
   try{ qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8']; const q=qrcode(0,'M');
-    q.addData(['BCD','002','1','SCT','',BENEF,IBAN.replace(/\s/g,''),'EUR'+ACOMPTE.toFixed(2),'','',comm.slice(0,140)].join('\n'),'Byte'); q.make();
+    q.addData(['BCD','002','1','SCT','',BENEF,IBAN.replace(/\s/g,''),'EUR'+ACO.toFixed(2),'','',comm.slice(0,140)].join('\n'),'Byte'); q.make();
     $('#qrBox').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true}); $('#pQr').hidden=false; }catch(x){ $('#pQr').hidden=true; }
   $('#pay').classList.remove('showqr'); $('#qrTog').onclick=()=>{const on=$('#pay').classList.toggle('showqr'); $('#qrTog').textContent=on?'Masquer le QR code':'Payer avec un autre téléphone ? Afficher le QR code';};
   $('#coForm').hidden=true; $('#done').hidden=false;
@@ -1463,15 +1537,16 @@ async function submitOrder(e){
   /* ④ message WhatsApp vers Maison Taleb */
   if(WA_SHOP){
     const lk=(SITE_URL&&p0.id!=='compose')?`\n${SITE_URL.replace(/\/$/,'')}/p/${p0.id}.html`:'';
-    const m=`Bonjour Maison Taleb, je souhaite réserver cet ensemble.\n\n*DEMANDE DE PRÉCOMMANDE N° ${num}*${lk}\n*Statut : en attente de l'acompte*\n━━━━━━━━━━\n*Ensemble*\n${p0.name}\n${size}\n\n*Réception*\n${recep}\n${PK?PICKUP.nom+' · '+PICKUP.adresse:addr}\n\n*Montant*\nEnsemble : ${p0.price} €\nLivraison : ${PK?'offerte':SHIP+' €'}\n*Total : ${total} €*\nAcompte à verser : ${ACOMPTE} €\nSolde à la remise : ${reste} €\nCommunication du virement : *${comm}*\n\n*Client*\n${d.prenom} ${d.nom}\n${tel}\n${d.email}`+(d.remarque?`\nRemarque : ${d.remarque}`:'')+`\n\n_Cette commande sera confirmée à réception de l'acompte de ${ACOMPTE} €._`;
+    const m=`Bonjour Maison Taleb, je souhaite réserver ${NA>1?'ces pièces':'cet ensemble'}.\n\n*DEMANDE DE PRÉCOMMANDE N° ${num}*${lk}\n*Statut : en attente de l'acompte*\n━━━━━━━━━━\n*${NA>1?NA+' pièces':'Ensemble'}*\n${itemsTxt}\n\n*Réception*\n${recep}\n${PK?PICKUP.nom+' · '+PICKUP.adresse:addr}\n\n*Montant*\n${NA>1?'Pièces':'Ensemble'} : ${SUB} €\nLivraison : ${PK?'offerte':SHIP+' €'}\n*Total : ${total} €*\nAcompte à verser : ${ACO} €\nSolde à la remise : ${reste} €\nCommunication du virement : *${comm}*\n\n*Client*\n${d.prenom} ${d.nom}\n${tel}\n${d.email}`+(d.remarque?`\nRemarque : ${d.remarque}`:'')+`\n\n_Cette commande sera confirmée à réception de l'acompte de ${ACO} €._`;
     const wb=$('#waBtn'); wb.href='https://wa.me/'+WA_SHOP.replace(/\D/g,'')+'?text='+enc(m); wb.hidden=false;
     if(waWin){ try{ waWin.location.href=wb.href; }catch(x){} } }
   else if(waWin){ try{ waWin.close(); }catch(x){} }
-  $('#co').scrollTop=0; f.reset(); updMode();
+  CART=[]; saveCart(); renderCart();
+  $('#co').scrollTop=0; f.reset();
 }
 /* boutons Copier */
 document.addEventListener('click',e=>{ const b=e.target.closest('.cp'); if(!b)return; const id=b.dataset.cp; let v=$('#'+id).textContent;
-  if(id==='pIban')v=v.replace(/\s/g,''); if(id==='pAmt2')v=String(ACOMPTE);
+  if(id==='pIban')v=v.replace(/\s/g,''); if(id==='pAmt2')v=v.replace(/[^\d]/g,'');
   const done=()=>{b.classList.add('ok'); const o=b.textContent; b.textContent='Copié'; setTimeout(()=>{b.classList.remove('ok'); b.textContent='Copier';},1600);};
   if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(v).then(done,()=>{fb();}); } else fb();
   function fb(){ const ta=document.createElement('textarea'); ta.value=v; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(x){} ta.remove(); done(); }
