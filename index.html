@@ -1065,7 +1065,7 @@ if(PREO.close){ $('#rcNote').textContent=`Précommandes ouvertes jusqu'au ${PREO
 /* ===== Hero slideshow ===== */
 (function(){
   const vis=$('#heroVis'), dots=$('#heroDots'), nm=$('#heroName span');
-  const order=['ph:marine1:veste-marine-A','veste-noir-A','ph:olive1:gilet-olive-B','gilet-bordeaux-A','ph:gris1:veste-anthracite-A','veste-marine-A','ph:marine2:veste-marine-A','gilet-olive-A','ph:olive2:gilet-olive-B','gilet-brun-A','ph:gris2:veste-anthracite-A']; const HIMG={'gilet-brun-A':U('img/hero-gilet-brun.jpg')};
+  const order=['ph:marine1:veste-marine-A','ph:olive1:gilet-olive-B','ph:gris1:veste-anthracite-A','ph:marine2:veste-marine-A','ph:olive2:gilet-olive-B','ph:gris2:veste-anthracite-A']; const HIMG={'gilet-brun-A':U('img/hero-gilet-brun.jpg')};
   const NEW=[];
   NEW.forEach(([id,src])=>{HIMG[id]=src;}); order.unshift(...NEW.map(x=>x[0]));
   const NP={id:'nw',name:'Collection 01 · Précommandes ouvertes',price:''};
