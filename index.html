@@ -93,15 +93,24 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hero-vis{position:relative;overflow:hidden;background:#F2EEE7}
 .hero-vis.onph .hero-cap,.hero-vis.onph .hero-cap *{color:#F6F2EA!important}
 .hero-vis.onph .hero-cap{background:linear-gradient(transparent,rgba(10,9,8,.5))}
-.slide.ph img{height:100%;width:100%;object-fit:cover;mix-blend-mode:normal;transform:scale(1.04)}
-.banner{position:relative;padding-top:96px;background:var(--ivory)}
+.slide.ph img,.slide.ph.on img{height:100%;width:100%;object-fit:cover;object-position:50% 30%;mix-blend-mode:normal;transform:none!important;transition:none}
+.banner{position:relative;padding-top:112px;background:var(--ivory)}
 .banner figure{position:relative;margin:0;height:min(86svh,900px);overflow:hidden}
 .banner img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block}
 .banner figcaption{position:absolute;left:0;right:0;bottom:0;padding:90px clamp(18px,4vw,56px) clamp(22px,4vw,44px);background:linear-gradient(transparent,rgba(10,9,8,.55));color:#F6F2EA;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
 .banner .bn-t{font-family:var(--serif);font-weight:300;font-size:clamp(30px,4.4vw,60px);line-height:1}
 .banner .bn-s{font-size:11px;letter-spacing:.28em;text-transform:uppercase}
 .banner+.hero{padding-top:28px}
-@media(max-width:700px){.banner figure{height:auto;aspect-ratio:4/5}.banner img{object-position:52% 50%}}
+@media(max-width:820px){
+  .banner{padding-top:84px}
+  .banner figure{height:auto;aspect-ratio:auto}
+  .banner img{height:auto;object-fit:contain}
+  .banner figcaption{padding:50px 18px 16px}
+  .banner .bn-s{font-size:9.5px;letter-spacing:.22em}
+  .banner+.hero{min-height:0;padding-top:30px;padding-bottom:8px}
+  .banner+.hero .hero-vis{order:0;height:auto;min-height:0;aspect-ratio:3/4;margin:28px 16px 16px}
+  .banner+.hero .hero-txt{padding-bottom:0}
+}
 .slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 1.6s var(--ease)}
 .slide.on{opacity:1}
 .slide img{height:86%;width:auto;object-fit:contain;mix-blend-mode:multiply;transform:scale(1.08);transition:transform 7s linear}
