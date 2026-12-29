@@ -1044,7 +1044,7 @@ D.tech.forEach(c=>GP.push({id:`tech-${c}`,gamme:1,img:U(`img/tech-${c}.jpg`),pri
 GP.forEach(p=>IMG[p.id]=p.img);
 const PHOTOS={"groupe": "img/48ab938bc7.jpg", "marine1": "img/83f1ca68aa.jpg", "marine2": "img/779ba29f8e.jpg", "olive2": "img/da505d655e.jpg", "olive1": "img/ba322a4119.jpg", "gris2": "img/246a2596c3.jpg", "gris1": "img/7a0f2de41c.jpg"};
 /* photos portées, visibles en glissant dans la fiche de l'ensemble (pas en première vue) */
-const LOOKS={'veste-marine':['marine1','marine2'],'gilet-olive':['olive1','olive2'],'veste-anthracite':['gris1','gris2']};
+const LOOKS={'gilet-olive':['olive2'],'veste-anthracite':['gris1','gris2']};
 const ALLP=()=>P.concat(GP);
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1074,7 +1074,7 @@ if(PREO.close){ $('#rcNote').textContent=`Précommandes ouvertes jusqu'au ${PREO
 /* ===== Hero slideshow ===== */
 (function(){
   const vis=$('#heroVis'), dots=$('#heroDots'), nm=$('#heroName span');
-  const order=['ph:groupe:nw','ph:marine1:veste-marine-A','ph:olive1:gilet-olive-B','ph:gris1:veste-anthracite-A','ph:marine2:veste-marine-A','ph:olive2:gilet-olive-B','ph:gris2:veste-anthracite-A']; const HIMG={'gilet-brun-A':U('img/hero-gilet-brun.jpg')};
+  const order=['ph:groupe:nw','ph:gris1:veste-anthracite-A','ph:olive2:gilet-olive-B','ph:gris2:veste-anthracite-A']; const HIMG={'gilet-brun-A':U('img/hero-gilet-brun.jpg')};
   const NEW=[];
   NEW.forEach(([id,src])=>{HIMG[id]=src;}); order.unshift(...NEW.map(x=>x[0]));
   const NP={id:'nw',name:'Collection 01',price:''};
