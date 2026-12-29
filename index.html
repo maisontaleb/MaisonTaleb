@@ -556,7 +556,10 @@ html:is([data-theme="beige"],[data-theme="olive"],[data-theme="marine"],[data-th
 .done .pqr #qrBox svg path{fill:#000!important}
 .done .pqr #qrBox svg rect{fill:#fff!important}
 .pqr figcaption{font-size:11px;color:var(--muted);margin-top:8px;max-width:150px}
-@media (max-width:700px),(pointer:coarse){.pqr{display:none}.pay-grid{grid-template-columns:1fr}.prow{grid-template-columns:96px 1fr auto}}
+.qrtog{display:none}
+@media (max-width:700px),(pointer:coarse){.pqr{display:none}.pay-grid{grid-template-columns:1fr}.prow{grid-template-columns:96px 1fr auto}
+  .qrtog{display:block;margin-top:14px;background:none;border:1px solid var(--line);padding:11px 14px;width:100%;font:inherit;font-size:12px;letter-spacing:.06em;color:var(--ink);cursor:pointer}
+  .pay.showqr .pqr{display:block;margin-top:14px}.pay.showqr .pqr figcaption{max-width:none}}
 .fsteps{padding-left:20px;display:grid;gap:10px}
 .rgpd{font-size:12px;color:var(--muted);margin:-4px 0 14px}
 .ck .link,.rgpd .link{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
@@ -920,8 +923,9 @@ html:is([data-theme="beige"],[data-theme="olive"],[data-theme="marine"],[data-th
               <div class="prow"><span>Montant</span><b id="pAmt2"></b><button type="button" class="cp" data-cp="pAmt2">Copier</button></div>
               <div class="prow"><span>Communication</span><b id="pCom"></b><button type="button" class="cp" data-cp="pCom">Copier</button></div>
               <p class="pnote">Indique exactement cette communication : elle nous permet de reconnaître ta commande. Le compte est au nom du fondateur de Maison Taleb.</p>
+              <button type="button" class="qrtog" id="qrTog">Payer avec un autre téléphone ? Afficher le QR code</button>
             </div>
-            <figure class="pqr" id="pQr"><div id="qrBox"></div><figcaption>Scanne avec l'app de ta banque</figcaption></figure>
+            <figure class="pqr" id="pQr"><div id="qrBox"></div><figcaption>Scanne avec l'app de ta banque : tout est déjà rempli</figcaption></figure>
           </div>
         </div></div></li>
       <li><span class="dn">3</span><div><b>Envoie ton récapitulatif sur WhatsApp</b><small>Ta commande sera confirmée dès réception de ton acompte de 50 €.</small>
@@ -1453,6 +1457,7 @@ async function submitOrder(e){
   try{ qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8']; const q=qrcode(0,'M');
     q.addData(['BCD','002','1','SCT','',BENEF,IBAN.replace(/\s/g,''),'EUR'+ACOMPTE.toFixed(2),'','',comm.slice(0,140)].join('\n'),'Byte'); q.make();
     $('#qrBox').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true}); $('#pQr').hidden=false; }catch(x){ $('#pQr').hidden=true; }
+  $('#pay').classList.remove('showqr'); $('#qrTog').onclick=()=>{const on=$('#pay').classList.toggle('showqr'); $('#qrTog').textContent=on?'Masquer le QR code':'Payer avec un autre téléphone ? Afficher le QR code';};
   $('#coForm').hidden=true; $('#done').hidden=false;
 
   /* ④ message WhatsApp vers Maison Taleb */
