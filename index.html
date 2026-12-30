@@ -725,6 +725,8 @@ html.wait body>*:not(#gate){visibility:hidden!important}
 #gate .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(#12110f99 0,#12110f00 22%,#12110f00 58%,#12110f 97%)}
 #gate .nm{position:absolute;top:calc(34px + env(safe-area-inset-top));left:0;right:0;font-size:19px;letter-spacing:.3em;text-indent:.3em}
 #gate .bt{position:absolute;bottom:calc(44px + env(safe-area-inset-bottom));left:20px;right:20px}
+#gate .mid{position:absolute;top:50%;left:20px;right:20px;transform:translateY(-50%);font-size:clamp(32px,9.2vw,58px);line-height:1.12;margin:0;text-shadow:0 0 24px #12110f}
+#gate.open .mid{display:none}
 #gate .cd{display:flex;justify-content:center;gap:12px;font-size:clamp(48px,15vw,84px);line-height:1;font-weight:400}
 #gate .cd b{display:block;min-width:1.25em;font-weight:400;font-variant-numeric:lining-nums tabular-nums}
 #gate .cd small{display:block;margin-top:9px;font:400 13px Inter,Arial,sans-serif;color:#d6cbbb}
@@ -736,6 +738,7 @@ html.wait body>*:not(#gate){visibility:hidden!important}
 <div id="gate" hidden>
   <div class="ph"><img src="img/48ab938bc7.jpg" alt=""></div>
   <div class="nm">MAISON TALEB</div>
+  <p class="mid">Précommande<br>bientôt disponible</p>
   <div class="bt" id="gWait">
     <div class="cd" role="timer" aria-label="Temps restant avant minuit"><div><b id="gH">00</b><small>heures</small></div><div><b id="gM">00</b><small>minutes</small></div><div><b id="gS">00</b><small>secondes</small></div></div>
     <a class="go" target="_blank" rel="noopener" href="https://wa.me/32467855644?text=Bonjour%20Maison%20Taleb%2C%20pr%C3%A9viens-moi%20%C3%A0%20l%27ouverture%20ce%20soir%20%C3%A0%20minuit.">Être prévenu en premier</a>
