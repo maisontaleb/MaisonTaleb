@@ -169,7 +169,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .gsub{margin-top:110px}
 .ggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:70px 32px}
 .ggrid.g4{grid-template-columns:repeat(4,1fr);gap:60px 24px}
-.gcard{display:flex;flex-direction:column}
+.gcard{display:flex;flex-direction:column}.gcard .gtxt{margin-bottom:12px}
 .gimgb{display:block;width:100%;aspect-ratio:4/5;background:#F2EEE7;overflow:hidden;cursor:pointer;border:0;padding:0}
 .gimgb img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity .25s}
 .gimgb:hover img{transform:scale(1.04)}
@@ -559,6 +559,12 @@ html:is([data-theme="beige"],[data-theme="olive"],[data-theme="marine"],[data-th
 .qrtog{display:none}
 /* ===== Panier ===== */
 .cartBtn{background:none;border:0;cursor:pointer;font:inherit;letter-spacing:inherit;color:inherit;display:inline-flex;align-items:center;gap:8px;padding:0}
+.cartBtn .bag{width:20px;height:20px;margin-top:-3px}
+.howto{list-style:none;display:flex;gap:28px;flex-wrap:wrap;margin:-8px 0 34px;padding:0;font-size:13px;color:var(--muted)}
+.howto li{display:flex;align-items:center;gap:10px}.howto b{width:24px;height:24px;border:1px solid var(--ink);border-radius:50%;display:inline-grid;place-items:center;font-size:11px;color:var(--ink);font-weight:500}
+@media(max-width:700px){.howto{flex-direction:column;gap:12px}}
+.gorder{margin-top:auto;align-self:stretch;background:var(--ink);color:var(--ivory);border:0;padding:11px 16px;font-size:10.5px;letter-spacing:.18em;cursor:pointer}
+.gorder:hover{background:var(--brown)}
 .cartBtn b{min-width:19px;height:19px;border-radius:10px;background:var(--ink);color:var(--ivory);font-size:10px;font-weight:500;display:inline-grid;place-items:center;padding:0 5px;letter-spacing:0}
 .cartBtn b.z{background:transparent;color:inherit;border:1px solid currentColor}
 .cartBtn.bump b{animation:cbump .5s var(--ease)}@keyframes cbump{40%{transform:scale(1.35)}}
@@ -737,7 +743,7 @@ html:is([data-theme="beige"],[data-theme="olive"],[data-theme="marine"],[data-th
   <div class="bar">
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
     <a class="logo" href="#" aria-label="Maison Taleb, accueil"><img src="img/1fb25df307.png" alt=""><span>MAISON TALEB</span></a>
-    <nav class="caps right"><button type="button" class="cartBtn caps" id="cartBtn" aria-label="Panier">Panier <b id="cartN" class="z">0</b></button><span class="langs" role="group" aria-label="Langue"><button type="button" data-l="fr">FR</button><button type="button" data-l="en">EN</button><button type="button" data-l="nl">NL</button></span></nav>
+    <nav class="caps right"><button type="button" class="cartBtn caps" id="cartBtn" aria-label="Panier"><svg class="bag" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span>Panier</span><b id="cartN" class="z">0</b></button><span class="langs" role="group" aria-label="Langue"><button type="button" data-l="fr">FR</button><button type="button" data-l="en">EN</button><button type="button" data-l="nl">NL</button></span></nav>
   </div>
 </header>
 <nav id="menu" aria-label="Menu">
@@ -761,7 +767,7 @@ html:is([data-theme="beige"],[data-theme="olive"],[data-theme="marine"],[data-th
     <p class="caps fade" style="color:var(--muted)">Collection 01 · Précommandes ouvertes</p>
     <h1><span class="line"><span>L'élégance</span></span><span class="line"><span>se construit</span></span><span class="line"><span><em style="font-style:italic">pièce par pièce.</em></span></span></h1>
     <p class="lead fade">Bien habillé, sans effort. Des ensembles d'une seule couleur, une coupe nette, le monogramme MT brodé. La collection d'hiver, en série limitée.</p>
-    <a class="cta fade caps" href="#collection"><span>Découvrir la collection</span><svg viewBox="0 0 24 12"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1"/></svg></a>
+    <a class="cta fade caps" href="#collection"><span>Commander mon ensemble</span><svg viewBox="0 0 24 12"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1"/></svg></a>
   </div>
   <div class="hero-vis" id="heroVis">
     <div class="hero-cap"><div class="nm" id="heroName"><span></span></div><div class="dots" id="heroDots"></div></div>
@@ -775,7 +781,8 @@ html:is([data-theme="beige"],[data-theme="olive"],[data-theme="marine"],[data-th
 
 <section class="collection" id="collection">
   <div class="wrap">
-    <div class="shead rv"><h2>Collection 01</h2><p class="caps">Hiver · Série limitée</p></div>
+    <div class="shead rv"><h2>Commande <em>ton ensemble</em></h2><p class="caps">Collection 01 · Hiver · Série limitée</p></div>
+    <ol class="howto rv"><li><b>1</b>Choisis ton ensemble et sa couleur</li><li><b>2</b>Sélectionne tes tailles</li><li><b>3</b>Ajoute au panier et commande</li></ol>
     <div class="entries" id="entries"></div>
   </div>
 </section>
@@ -806,9 +813,9 @@ html:is([data-theme="beige"],[data-theme="olive"],[data-theme="marine"],[data-th
 
 <section class="collection gamme" id="ensembles">
   <div class="wrap">
-    <div class="shead rv"><h2>Veste <em>MT</em></h2><p class="caps">Veste, manches longues et pantalon · 130 €</p></div>
+    <div class="shead rv"><h2>Veste <em>MT</em></h2><p class="caps">Veste, manches longues et pantalon · 130 € · touche un ensemble pour le commander</p></div>
     <div class="ggrid" id="gVeste"></div>
-    <div class="shead rv gsub" id="gilets"><h2>Gilet <em>MT</em></h2><p class="caps">Gilet, manches longues et pantalon · 120 €</p></div>
+    <div class="shead rv gsub" id="gilets"><h2>Gilet <em>MT</em></h2><p class="caps">Gilet, manches longues et pantalon · 120 € · touche un ensemble pour le commander</p></div>
     <div class="ggrid" id="gGilet"></div>
   </div>
 </section>
@@ -1090,9 +1097,9 @@ D.tech.forEach(c=>GP.push({id:`tech-${c}`,gamme:1,img:U(`img/tech-${c}.jpg`),pri
   desc:"Une veste zippée légère à col montant et un pantalon tech fuselé, dans la même matière. L'ensemble du quotidien, confortable et toujours propre.",
   brod:["Monogramme MT brodé sur le haut","Monogramme MT brodé sur le pantalon"],fil:"Fil ton sur ton."}));
 GP.forEach(p=>IMG[p.id]=p.img);
-const PHOTOS={"groupe": "img/48ab938bc7.jpg", "olive2": "img/da505d655e.jpg", "gris2": "img/246a2596c3.jpg", "gris1": "img/7a0f2de41c.jpg"};
+const PHOTOS={"bx1": "img/a8c9a4a0a9.jpg", "bx2": "img/8ba53aa860.jpg", "bx3": "img/58a081f290.jpg", "kk1": "img/643a60ae4b.jpg", "kk2": "img/427dcf901c.jpg", "gy1": "img/67d5f64523.jpg", "gy2": "img/4e64612948.jpg", "mr1": "img/04c75b72a9.jpg", "mr2": "img/d7edae38d1.jpg", "groupe": "img/48ab938bc7.jpg", "olive2": "img/da505d655e.jpg", "gris2": "img/246a2596c3.jpg", "gris1": "img/7a0f2de41c.jpg"};
 /* photos portées, visibles en glissant dans la fiche de l'ensemble (pas en première vue) */
-const LOOKS={'gilet-olive':['olive2'],'veste-anthracite':['gris1','gris2']};
+const LOOKS={'gilet-bordeaux':['bx1','bx2','bx3'],'gilet-olive':['kk1','kk2','olive2'],'veste-anthracite':['gy1','gy2','gris1','gris2']};
 const ALLP=()=>P.concat(GP);
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1122,7 +1129,7 @@ if(PREO.close){ $('#rcNote').textContent=`Précommandes ouvertes jusqu'au ${PREO
 /* ===== Hero slideshow ===== */
 (function(){
   const vis=$('#heroVis'), dots=$('#heroDots'), nm=$('#heroName span');
-  const order=['ph:groupe:nw','ph:gris1:veste-anthracite-A','ph:olive2:gilet-olive-B','ph:gris2:veste-anthracite-A']; const HIMG={'gilet-brun-A':U('img/hero-gilet-brun.jpg')};
+  const order=['ph:groupe:nw','ph:mr1:veste-marine-A','ph:gris1:veste-anthracite-A','ph:olive2:gilet-olive-B','ph:mr2:veste-marine-A','ph:gris2:veste-anthracite-A']; const HIMG={'gilet-brun-A':U('img/hero-gilet-brun.jpg')};
   const NEW=[];
   NEW.forEach(([id,src])=>{HIMG[id]=src;}); order.unshift(...NEW.map(x=>x[0]));
   const NP={id:'nw',name:'Collection 01',price:''};
@@ -1158,8 +1165,8 @@ if(PREO.close){ $('#rcNote').textContent=`Précommandes ouvertes jusqu'au ${PREO
 /* ===== Collection ===== */
 (function(){
   document.querySelectorAll('.ring img[data-k]').forEach(i=>{i.src=U(i.dataset.k);});
-  const EN=[['#ensembles','Veste MT','Veste, manches longues et pantalon · 130 €','img/veste-noir-A.jpg','Découvrir'],
-    ['#gilets','Gilet MT','Gilet, manches longues et pantalon · 120 €','img/gilet-bordeaux-A.jpg','Découvrir'],
+  const EN=[['#ensembles','Veste MT','Veste, manches longues et pantalon · 130 €','img/67d5f64523.jpg','Commander'],
+    ['#gilets','Gilet MT','Gilet, manches longues et pantalon · 120 €','img/a8c9a4a0a9.jpg','Commander'],
     ['#atelier','Compose ton ensemble','Choisis chaque pièce · à partir de 40 €','img/gilet-olive-B.jpg','Composer']];
   $('#entries').innerHTML=EN.map(([h,t,sub,im,go])=>`<a class="entry rv" href="${h}"><span class="ei mask"><img src="${U(im)}" alt="${t}" loading="lazy"></span><span class="et"><span><h3>${t}</h3><p>${sub}</p></span><span class="go">${go}</span></span></a>`).join('');
   $('#dpics').innerHTML=[['manche','MT Marine · en bas de la manche'],['ardoise_mt','MT Argent · fil gris clair'],['grenat_mt','MT Bordeaux · fil crème'],['olive_mt','MT Olive · fil crème']].map(([k,c])=>`<figure class="dpic mask"><img src="${IMG[k]}" alt="Monogramme MT brodé, ${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');
@@ -1173,6 +1180,7 @@ if(PREO.close){ $('#rcNote').textContent=`Précommandes ouvertes jusqu'au ${PREO
       <button class="gimgb" type="button" data-cursor="Voir" aria-label="Voir ${label}"><img src="${U(`img/${kind}-${c}${two?'-A':''}.jpg`)}" alt="${label}" loading="lazy"></button>
       <div class="gsw" role="group" aria-label="Version">${two?sw(c,true,'A')+sw(c,false,'B')+sw(c,false,'C'):`<button type="button" aria-pressed="true" tabindex="-1" aria-hidden="true"><i style="background:${D.hex[c]}"></i></button>`}</div>
       <button class="gtxt" type="button"><span class="cname">${label}<small data-vl>${two?'Ton sur ton':'Veste et pantalon'}</small></span><span class="cprice">${price} €</span></button>
+      <button class="gorder caps" type="button">Choisir mes tailles</button>
     </div>`;
   $('#gVeste').innerHTML=D.veste.map(c=>card('veste',c,'Veste MT '+NM[c],130,1)).join('');
   $('#gGilet').innerHTML=D.gilet.map(c=>card('gilet',c,'Gilet MT '+NM[c],120,1)).join('');
@@ -1182,7 +1190,7 @@ if(PREO.close){ $('#rcNote').textContent=`Précommandes ouvertes jusqu'au ${PREO
   $$('.gcard').forEach(cd=>{ let v='A'; const k=cd.dataset.kind, c=cd.dataset.c, two=k!=='tech';
     cd.querySelectorAll('.gsw button[data-v]').forEach(b=>b.onclick=()=>{ v=b.dataset.v; cd.querySelector('.gimgb img').src=U(`img/${k}-${c}-${v}.jpg`);
       cd.querySelectorAll('.gsw button').forEach(x=>x.setAttribute('aria-pressed',x===b)); cd.querySelector('[data-vl]').textContent=VL[v]; });
-    cd.querySelectorAll('.gimgb,.gtxt').forEach(b=>b.onclick=()=>openSheet(two?`${k}-${c}-${v}`:`${k}-${c}`)); });
+    cd.querySelectorAll('.gimgb,.gtxt,.gorder').forEach(b=>b.onclick=()=>openSheet(two?`${k}-${c}-${v}`:`${k}-${c}`)); });
 })();
 
 /* ===== Compose ton ensemble ===== */
