@@ -1145,9 +1145,9 @@ D.tech.forEach(c=>GP.push({id:`tech-${c}`,gamme:1,img:U(`img/tech-${c}.jpg`),pri
   desc:"Une veste zippée légère à col montant et un pantalon tech fuselé, dans la même matière. L'ensemble du quotidien, confortable et toujours propre.",
   brod:["Monogramme MT brodé sur le haut","Monogramme MT brodé sur le pantalon"],fil:"Fil ton sur ton."}));
 GP.forEach(p=>IMG[p.id]=p.img);
-const PHOTOS={"bx1": "img/a8c9a4a0a9.jpg", "bx2": "img/8ba53aa860.jpg", "bx3": "img/58a081f290.jpg", "kk1": "img/643a60ae4b.jpg", "kk2": "img/427dcf901c.jpg", "gy1": "img/67d5f64523.jpg", "gy2": "img/4e64612948.jpg", "mr1": "img/04c75b72a9.jpg", "mr2": "img/d7edae38d1.jpg", "groupe": "img/48ab938bc7.jpg", "olive2": "img/da505d655e.jpg", "gris2": "img/246a2596c3.jpg", "gris1": "img/7a0f2de41c.jpg"};
+const PHOTOS={"bx1": "img/a8c9a4a0a9.jpg", "bx2": "img/8ba53aa860.jpg", "bx3": "img/58a081f290.jpg", "kk1": "img/643a60ae4b.jpg", "kk2": "img/427dcf901c.jpg", "gy1": "img/67d5f64523.jpg", "gy2": "img/4e64612948.jpg", "mr1": "img/04c75b72a9.jpg", "mr2": "img/d7edae38d1.jpg", "groupe": "img/48ab938bc7.jpg", "olive2": "img/da505d655e.jpg", "gris1": "img/7a0f2de41c.jpg"};
 /* photos portées, visibles en glissant dans la fiche de l'ensemble (pas en première vue) */
-const LOOKS={'gilet-bordeaux':['bx1','bx2','bx3'],'gilet-olive':['kk1','kk2','olive2'],'veste-anthracite':['gy1','gy2','gris1','gris2']};
+const LOOKS={'gilet-bordeaux':['bx1','bx2','bx3'],'gilet-olive':['kk1','kk2','olive2'],'veste-anthracite':['gy1','gy2','gris1']};
 const ALLP=()=>P.concat(GP);
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1177,7 +1177,7 @@ if(PREO.close){ $('#rcNote').textContent=`Précommandes ouvertes jusqu'au ${PREO
 /* ===== Hero slideshow ===== */
 (function(){
   const vis=$('#heroVis'), dots=$('#heroDots'), nm=$('#heroName span');
-  const order=['ph:groupe:nw','ph:mr1:veste-marine-A','ph:gris1:veste-anthracite-A','ph:olive2:gilet-olive-B','ph:mr2:veste-marine-A','ph:gris2:veste-anthracite-A']; const HIMG={'gilet-brun-A':U('img/hero-gilet-brun.jpg')};
+  const order=['ph:groupe:nw','ph:mr1:veste-marine-A','ph:gris1:veste-anthracite-A','ph:olive2:gilet-olive-B','ph:mr2:veste-marine-A']; const HIMG={'gilet-brun-A':U('img/hero-gilet-brun.jpg')};
   const NEW=[];
   NEW.forEach(([id,src])=>{HIMG[id]=src;}); order.unshift(...NEW.map(x=>x[0]));
   const NP={id:'nw',name:'Collection 01',price:''};
