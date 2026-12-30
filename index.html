@@ -714,6 +714,51 @@ html:is([data-theme="beige"],[data-theme="olive"],[data-theme="marine"],[data-th
 </style>
 </head>
 <body>
+<style>
+html.wait{overflow:hidden;background:#12110f}
+html.wait body>*:not(#gate){visibility:hidden!important}
+#gate{position:fixed;inset:0;z-index:99999;background:#12110f;color:#fff;text-align:center;font-family:"Bodoni Moda",Didot,"Times New Roman",serif;overflow:hidden;transition:opacity .9s}
+#gate.bye{opacity:0;pointer-events:none}
+#gate .ph{position:absolute;top:0;left:50%;transform:translateX(-50%);width:max(100%,min(66vh,100vw));height:min(150vw,100%)}
+#gate .ph img{width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 40%;filter:brightness(.2) saturate(.5);transition:filter 2.4s ease}
+#gate.open .ph img{filter:none}
+#gate .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(#12110f99 0,#12110f00 22%,#12110f00 58%,#12110f 97%)}
+#gate .nm{position:absolute;top:calc(34px + env(safe-area-inset-top));left:0;right:0;font-size:19px;letter-spacing:.3em;text-indent:.3em}
+#gate .bt{position:absolute;bottom:calc(44px + env(safe-area-inset-bottom));left:20px;right:20px}
+#gate .cd{display:flex;justify-content:center;gap:12px;font-size:clamp(48px,15vw,84px);line-height:1;font-weight:400}
+#gate .cd b{display:block;min-width:1.25em;font-weight:400;font-variant-numeric:lining-nums tabular-nums}
+#gate .cd small{display:block;margin-top:9px;font:400 13px Inter,Arial,sans-serif;color:#d6cbbb}
+#gate h2{font-size:clamp(36px,10.5vw,64px);line-height:1.08;font-weight:400;margin:0;color:#fff}
+#gate .go{display:inline-block;margin-top:28px;padding:16px 26px;background:#fff;color:#151412;font:500 15px Inter,Arial,sans-serif;border:0;cursor:pointer;text-decoration:none}
+#gate [hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){#gate,#gate .ph img{transition:none}}
+</style>
+<div id="gate" hidden>
+  <div class="ph"><img src="img/48ab938bc7.jpg" alt=""></div>
+  <div class="nm">MAISON TALEB</div>
+  <div class="bt" id="gWait">
+    <div class="cd" role="timer" aria-label="Temps restant avant minuit"><div><b id="gH">00</b><small>heures</small></div><div><b id="gM">00</b><small>minutes</small></div><div><b id="gS">00</b><small>secondes</small></div></div>
+    <a class="go" target="_blank" rel="noopener" href="https://wa.me/32467855644?text=Bonjour%20Maison%20Taleb%2C%20pr%C3%A9viens-moi%20%C3%A0%20l%27ouverture%20ce%20soir%20%C3%A0%20minuit.">Être prévenu en premier</a>
+  </div>
+  <div class="bt" id="gOpen" hidden><h2>Précommande disponible</h2><button class="go" id="gGo" type="button">Découvrir les ensembles</button></div>
+</div>
+<script>
+(function(){
+  var end=Date.parse("2026-12-31T00:00:00+01:00"),h=document.documentElement,$=function(i){return document.getElementById(i)},g=$("gate"),t;
+  if((Date.now()>=end&&!window.MT_APERCU)||location.search==="?essai=mt2612"){g.remove();return;}
+  h.classList.add("wait");g.hidden=false;
+  function two(n){return String(n).padStart(2,"0")}
+  function tick(){
+    var s=Math.max(0,Math.ceil((end-Date.now())/1000));
+    $("gH").textContent=two(Math.floor(s/3600));$("gM").textContent=two(Math.floor(s/60)%60);$("gS").textContent=two(s%60);
+    if(!s){clearInterval(t);g.classList.add("open");$("gWait").hidden=true;$("gOpen").hidden=false;}
+  }
+  function start(){clearInterval(t);g.classList.remove("open");$("gWait").hidden=false;$("gOpen").hidden=true;tick();t=setInterval(tick,200);}
+  $("gGo").onclick=function(){if(window.MT_APERCU){window.MT_APERCU();return;}h.classList.remove("wait");g.classList.add("bye");window.scrollTo(0,0);setTimeout(function(){g.remove()},950);};
+  window.MT_FILM=function(sec){end=Date.now()+sec*1000;start();};
+  start();
+})();
+</script>
 
 <div id="intro" aria-hidden="true">
   <img class="mono" src="img/1fb25df307.png" alt="">
@@ -1043,7 +1088,7 @@ const ENTREPRISE = { marque:"Maison Taleb", responsable:"Ibrahim Bangoura", emai
   bce:"" };     /* numéro d'entreprise (BCE) : à compléter dès l'inscription */
 const COMPOSITION = "";  /* composition des tissus (ex. "80 % coton, 20 % polyester") : à compléter, obligatoire avant la vente */
 const WA_SHOP = "32467855644"; /* numéro de TEST : à remplacer par le numéro WhatsApp de la marque */ /* numéro WhatsApp Maison Taleb, ex. "32470000000" : la commande s'y envoie automatiquement */                                     /* ex. "BE00 0000 0000 0000", ajouté au message WhatsApp et au mail */
-const PREO = { open: "1er janvier", close: "15 janvier", delivery: "25 janvier" }; /* dates du drop (exemple) */           /* ex. close: "15 décembre", delivery: "22 décembre" */
+const PREO = { open: "31 décembre", close: "15 janvier", delivery: "25 janvier" }; /* dates du drop (exemple) */           /* ex. close: "15 décembre", delivery: "22 décembre" */
 const EJ = { publicKey: "", serviceId: "", templateId: "" }; /* codes EmailJS */
 const LIVE = /netlify\.app$|github\.io$|maisontaleb\.be$/.test(location.hostname);
 
@@ -1474,7 +1519,7 @@ const SITE_URL = ""; /* adresse du site en ligne, ex. "https://maisontaleb.be" :
 const fmtTel=t=>{ const n=intl(t); if(/^32\d{9}$/.test(n))return '+32 '+n.slice(2,5)+' '+n.slice(5,7)+' '+n.slice(7,9)+' '+n.slice(9); if(/^32\d{8}$/.test(n))return '+32 '+n.slice(2,4)+' '+n.slice(4,6)+' '+n.slice(6,8)+' '+n.slice(8); return n?'+'+n:String(t||''); };
 const splitSize=s=>({h:((s||'').match(/Haut ([A-Z]+)/)||[])[1]||'', b:((s||'').match(/Bas ([A-Z]+)/)||[])[1]||''});
 const demoNum=()=>{ let n=1; try{ n=(parseInt(localStorage.getItem('mt_demo_num'),10)||0)+1; localStorage.setItem('mt_demo_num',String(n)); }catch(e){} return String(n); };
-const provNum=()=>{ const d=new Date(),z=x=>String(x).padStart(2,'0'); return `${z(d.getDate())}${z(d.getMonth()+1)}-${z(d.getHours())}${z(d.getMinutes())}`; };
+const provNum=()=>{ const d=new Date(),z=x=>String(x).padStart(2,'0'); return `${z(d.getDate())}${z(d.getMonth()+1)}-${z(d.getHours())}${z(d.getMinutes())}-${100+Math.floor(Math.random()*900)}`; }; /* 3 chiffres au hasard : deux commandes dans la même minute ont des numéros différents */
 
 /* requête avec délai maximum : rien ne peut bloquer la commande (navigateur Instagram, réseau lent…) */
 const fetchT=(url,opt,ms)=>{ const c=(typeof AbortController!=='undefined')?new AbortController():null; const t=setTimeout(()=>{try{c&&c.abort();}catch(x){}},ms);
@@ -1523,7 +1568,7 @@ async function submitOrder(e){
   /* ② e-mails de secours (FormSubmit) si Google Sheets n'a pas répondu, sur le vrai site uniquement */
   let sent=!LIVE||viaSheet;
   if(LIVE&&!sent){
-    const auto=`Bonjour ${d.prenom},\n\nTa demande de précommande Maison Taleb est bien reçue. Plus qu'une étape : ta pièce sera réservée dès réception de ton acompte de ${ACO} €.\n\nCOMMANDE N° ${num}\n${itemsTxt}\n${PK?'Retrait au point de collecte : offert':'Livraison Maison Taleb : '+SHIP+' €'}\nTotal : ${total} €\n${PK?'Point de collecte':'Livraison à'} : ${addr}\n\nTON ACO DE ${ACO} €\n${payTxt}\nMerci d'indiquer exactement cette communication : c'est elle qui nous permet de reconnaître ta commande. Le compte est au nom du fondateur de Maison Taleb.\n\nLA SUITE\n1. Dès réception de ton acompte, ta commande est confirmée.\n2. `+(PREO.close?`Les précommandes ferment le ${PREO.close}, puis ton ensemble est préparé.`:`À la clôture des précommandes, ton ensemble est préparé.`)+`\n3. ${remiseTxt}\n4. Le solde de ${reste} € se règle à la remise de ta pièce.\n\nTu disposes de 14 jours après la remise pour changer d'avis : voir les conditions générales de vente sur le site.\nUne question ? Réponds simplement à cet e-mail.\n\nMaison Taleb\nConstruis ton élégance, pièce par pièce.`;
+    const auto=`Bonjour ${d.prenom},\n\nTa demande de précommande Maison Taleb est bien reçue. Plus qu'une étape : ta pièce sera réservée dès réception de ton acompte de ${ACO} €.\n\nCOMMANDE N° ${num}\n${itemsTxt}\n${PK?'Retrait au point de collecte : offert':'Livraison Maison Taleb : '+SHIP+' €'}\nTotal : ${total} €\n${PK?'Point de collecte':'Livraison à'} : ${addr}\n\nTON ACOMPTE DE ${ACO} €\n${payTxt}\nMerci d'indiquer exactement cette communication : c'est elle qui nous permet de reconnaître ta commande. Le compte est au nom du fondateur de Maison Taleb.\n\nLA SUITE\n1. Dès réception de ton acompte, ta commande est confirmée.\n2. `+(PREO.close?`Les précommandes ferment le ${PREO.close}, puis ton ensemble est préparé.`:`À la clôture des précommandes, ton ensemble est préparé.`)+`\n3. ${remiseTxt}\n4. Le solde de ${reste} € se règle à la remise de ta pièce.\n\nTu disposes de 14 jours après la remise pour changer d'avis : voir les conditions générales de vente sur le site.\nUne question ? Réponds simplement à cet e-mail.\n\nMaison Taleb\nConstruis ton élégance, pièce par pièce.`;
     const body={'1_ENVOYER_INFOS_VIREMENT_WHATSAPP':wa,'2_ACOMPTE_RECU_EMAIL':mail3,'3_ACOMPTE_RECU_WHATSAPP':wa3,_subject:`Nouvelle commande n° ${num} · ${NA>1?NA+' pièces':p0.name} · acompte en attente`,_template:'table',_captcha:'false',_autoresponse:auto,
       commande:num,statut:"En attente d'acompte",communication_virement:comm,reception:PK?'RETRAIT au point de collecte (gratuit)':'Livraison à domicile ('+SHIP_FEE+' €)',ensemble:itemsShort,tailles:size,prix:SUB+' €',livraison:PK?'Offerte':SHIP+' €',total:total+' €',acompte_virement:ACO+' €',solde_remise:reste+' €',prenom:d.prenom,nom:d.nom,email:d.email,telephone:tel,adresse:addr,remarque:d.remarque||'-',cgv_acceptees:'oui'};
     /* envoyé en arrière-plan : l'écran suivant s'affiche tout de suite */
