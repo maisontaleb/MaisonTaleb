@@ -1320,7 +1320,7 @@ const GAL={i:0,n:1,show:null,x:null,y:null,moved:false};
   g.addEventListener('click',e=>{ if(GAL.moved){ e.stopImmediatePropagation(); e.preventDefault(); } },true);
 })();
 function openSheet(id){
-  const p=ALLP().find(x=>x.id===id); if(!p)return; cur=p; size='Haut M · Bas M'; lastFocus=document.activeElement;
+  const p=ALLP().find(x=>x.id===id); if(!p)return; cur=p; stat('fiche',p.name); size='Haut M · Bas M'; lastFocus=document.activeElement;
   $('#sEyebrow').textContent=p.gamme?(p.id.startsWith('tech')?'Tech':p.id.startsWith('gilet')?'Gilet MT':'Veste MT'):'Collection 01'; $('#sName').textContent=p.name; $('#sPrice').textContent=`${p.price} € · précommande`; $('#sDesc').textContent=p.desc;
   $('#sSpecs').innerHTML=((p.compo||COMPOSITION)?`<dt>Composition</dt><dd>${p.compo||COMPOSITION}</dd>`:'')+`<dt>Pièces</dt><dd>${p.pieces}</dd><dt>Coloris</dt><dd>${p.coloris}</dd><dt>Collection</dt><dd>${p.gamme?'Ensembles Maison Taleb':'01 · série limitée'}</dd>`;
   { let sT='M',sB='M'; const SZ=['S','M','L','XL','XXL'];
@@ -1354,6 +1354,20 @@ function openSheet(id){
 }
 function closeSheet(keepLock){ $('#ov').classList.remove('on'); $('#sheet').classList.remove('on'); $('#sheet').setAttribute('aria-hidden','true'); if(!keepLock)lock(false); if(lastFocus&&!keepLock)lastFocus.focus({preventScroll:true}); }
 $('#sheetClose').onclick=()=>closeSheet(); $('#ov').onclick=()=>closeSheet();
+const APPS_URL = ""; /* adresse de l'application Google Sheets (Apps Script) : numérote les commandes 1, 2, 3…, remplit le tableau et compte les visites */
+/* ===== Statistiques anonymes : compteurs du jour dans Google Sheets. Aucun cookie, aucune donnée personnelle.
+   Ouvrir une fois maisontaleb.be/?moi=1 sur son propre téléphone pour ne plus y être compté (?moi=0 pour annuler). ===== */
+const statSrc=()=>{ const q=new URLSearchParams(location.search), x=(document.referrer+' '+navigator.userAgent+' '+(q.get('utm_source')||'')).toLowerCase(); return /tiktok|musical_ly|bytedance/.test(x)?'tiktok':/instagram/.test(x)?'instagram':'autre'; };
+let MOI=false; try{ const q=new URLSearchParams(location.search).get('moi'); if(q==='1')localStorage.setItem('mt_moi','1'); if(q==='0')localStorage.removeItem('mt_moi'); MOI=localStorage.getItem('mt_moi')==='1'; }catch(x){}
+const STAT_VU={};
+function stat(ev,produit){
+  try{
+    if(!APPS_URL||!LIVE||MOI||navigator.webdriver)return;
+    const k=ev+'|'+(produit||''); if(ev!=='panier'){ if(STAT_VU[k])return; STAT_VU[k]=1; }
+    fetch(APPS_URL,{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({stat:ev,produit:produit||'',source:statSrc()})}).catch(()=>{});
+  }catch(x){}
+}
+stat('visite');
 /* ===== Panier ===== */
 const escC=x=>String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let CART=[]; try{ CART=JSON.parse(localStorage.getItem('mt_cart')||'[]')||[]; if(!Array.isArray(CART))CART=[]; }catch(x){ CART=[]; }
@@ -1370,6 +1384,7 @@ function openCart(){ $('#toast').classList.remove('on'); renderCart(); $('#cartO
 function closeCart(keep){ $('#cartOv').classList.remove('on'); $('#cart').classList.remove('on'); $('#cart').setAttribute('aria-hidden','true'); if(!keep)lock(false); }
 let toastT=0;
 function addToCart(it){
+  stat('panier',it.id==='compose'?'Atelier (tenue composée)':it.name);
   CART.push(Object.assign({uid:Date.now()+Math.random()},it)); saveCart(); renderCart();
   const cb=$('#cartBtn'); cb.classList.remove('bump'); void cb.offsetWidth; cb.classList.add('bump');
   $('#toastTxt').textContent=`Ajouté au panier · ${CART.length} pièce${CART.length>1?'s':''}`; $('#toast').classList.add('on'); clearTimeout(toastT); toastT=setTimeout(()=>$('#toast').classList.remove('on'),4500);
@@ -1409,10 +1424,10 @@ renderCart();
     <h3>Responsable</h3>${ident}
     <h3>Ce que nous collectons</h3><p>Lors d'une commande : prénom, nom, e-mail, téléphone, adresse de livraison si tu choisis la livraison, remarque éventuelle et détail de ta commande.</p>
     <h3>Pourquoi</h3><p>Uniquement pour traiter ta commande, te contacter à son sujet (e-mail, WhatsApp) et respecter nos obligations légales et comptables. Nous ne vendons pas tes données et ne faisons pas de publicité ciblée.</p>
-    <h3>Les outils utilisés</h3><p>Le formulaire est transmis par e-mail via le service FormSubmit. Les échanges passent par notre messagerie et par WhatsApp, quand tu choisis d'y envoyer ton récapitulatif. Le site est hébergé par GitHub Pages et utilise des polices de caractères Google Fonts.</p>
+    <h3>Les outils utilisés</h3><p>Le formulaire est transmis par e-mail via le service FormSubmit et enregistré dans un tableau Google Sheets privé. Les échanges passent par notre messagerie et par WhatsApp, quand tu choisis d'y envoyer ton récapitulatif. Le site est hébergé par GitHub Pages et utilise des polices de caractères Google Fonts.</p>
     <h3>Combien de temps</h3><p>Le temps de traiter ta commande et le service après-vente, puis le temps imposé par les obligations comptables. Ensuite, elles sont supprimées.</p>
     <h3>Tes droits</h3><p>Tu peux demander à consulter, corriger ou supprimer tes données, ou t'opposer à leur utilisation, en écrivant à <a href="mailto:${E.email}">${E.email}</a>. Tu peux aussi introduire une plainte auprès de l'Autorité de protection des données (autoriteprotectiondonnees.be).</p>
-    <h3>Cookies</h3><p>Aucun cookie publicitaire ni de mesure d'audience. Le site mémorise seulement, dans ton navigateur, la langue et la couleur du site que tu as choisies.</p>`,
+    <h3>Cookies</h3><p>Aucun cookie publicitaire ni de mesure d'audience. Nous comptons seulement, par jour et de façon anonyme, les visites, les fiches ouvertes et les ajouts au panier, ainsi que l'application d'où vient la visite (TikTok, Instagram ou autre). Le site mémorise seulement, dans ton navigateur, la langue et la couleur du site que tu as choisies, et ton panier.</p>`,
   retract:()=>`<h2>Renoncer au contrat</h2><p class="upd">Droit de rétractation · 14 jours après la remise</p>
     <p>Tu peux renoncer à ta commande sans te justifier, dans les 14 jours qui suivent la remise de ton ensemble. Remplis ce formulaire : tu reçois une confirmation par e-mail.</p>
     <form class="rt" id="rtForm" novalidate>
@@ -1492,6 +1507,7 @@ function updMode(){
 }
 document.querySelectorAll('#form input[name="mode"]').forEach(r=>r.addEventListener('change',updMode));
 function openCo(){
+  stat('formulaire');
   $('#rcItems').innerHTML=CART.map(i=>`<div class="rc-item"><img src="${escC(i.img||'')}" alt=""><div><p class="rc-name">${escC(i.name)}</p><p class="rc-meta">${escC(i.size)} · Collection 01</p></div><p class="serif" style="font-size:20px">${i.price} €</p></div>`).join(''); updMode();
   $('#coForm').hidden=false; $('#done').hidden=true; $('#err').textContent='';
   $('#co').classList.add('on'); $('#co').setAttribute('aria-hidden','false'); $('#co').scrollTop=0; lock(true);
@@ -1517,7 +1533,6 @@ function shopHtml(p){const row=(k,v)=>`<tr><td style="padding:7px 18px;color:#7C
 const ejSend=params=>fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({service_id:EJ.serviceId,template_id:EJ.templateId,user_id:EJ.publicKey,template_params:params})}).then(r=>r.ok).catch(()=>false);
 
 /* ===== Envoi de la commande ===== */
-const APPS_URL = ""; /* adresse de l'application Google Sheets (Apps Script) : numérote les commandes 1, 2, 3…, remplit le tableau et envoie les e-mails */
 const SITE_URL = ""; /* adresse du site en ligne, ex. "https://maisontaleb.be" : ajoute le lien photo de l'ensemble dans le message WhatsApp */
 const fmtTel=t=>{ const n=intl(t); if(/^32\d{9}$/.test(n))return '+32 '+n.slice(2,5)+' '+n.slice(5,7)+' '+n.slice(7,9)+' '+n.slice(9); if(/^32\d{8}$/.test(n))return '+32 '+n.slice(2,4)+' '+n.slice(4,6)+' '+n.slice(6,8)+' '+n.slice(8); return n?'+'+n:String(t||''); };
 const splitSize=s=>({h:((s||'').match(/Haut ([A-Z]+)/)||[])[1]||'', b:((s||'').match(/Bas ([A-Z]+)/)||[])[1]||''});
@@ -1553,12 +1568,12 @@ async function submitOrder(e){
   let waWin=null;
 
   /* ① numéro de commande : Google Sheets (1, 2, 3…), qui enregistre aussi la commande et envoie les e-mails */
-  let num='', viaSheet=false;
-  if(APPS_URL){
-    const order={prenom:d.prenom,nom:d.nom,telephone:tel,email:d.email,ensemble:itemsShort,tailles:size,taille_haut:NA===1?sz.h:'',taille_bas:NA===1?sz.b:'',articles:NA,reception:recep,adresse:addr,prix:p0.price,livraison:SHIP,total:total,acompte:ACO,solde:reste,remarque:d.remarque||''};
-    try{ const r=await fetchT(APPS_URL,{method:'POST',body:JSON.stringify(order)},7000); const j=await r.json(); if(j&&j.ok&&j.num){num=String(j.num);viaSheet=true;} }catch(x){}
+  let num=''; const REF=LIVE?provNum():demoNum();
+  if(APPS_URL&&LIVE){
+    const order={prenom:d.prenom,nom:d.nom,telephone:tel,email:d.email,ensemble:itemsShort,tailles:size,taille_haut:IT.map(i=>splitSize(i.size).h||'-').join(' / '),taille_bas:IT.map(i=>splitSize(i.size).b||'-').join(' / '),ref:REF,articles:NA,reception:recep,adresse:addr,prix:p0.price,livraison:SHIP,total:total,acompte:ACO,solde:reste,remarque:d.remarque||''};
+    try{ const r=await fetchT(APPS_URL,{method:'POST',body:JSON.stringify(order)},10000); const j=await r.json(); if(j&&j.ok&&j.num){num=String(j.num);} }catch(x){}
   }
-  if(!num) num=LIVE?provNum():demoNum();
+  if(!num) num=REF; /* le tableau garde ce numéro de secours dans la colonne « Réf. site » */
   const comm=`${num} ${d.nom}`.trim();
   const payTxt=`Bénéficiaire : ${BENEF}\nIBAN : ${IBAN}\nMontant : ${ACO} €\nCommunication : ${comm}`;
   const remiseTxt=(PK?`Nous te prévenons dès que ta pièce t'attend au point de collecte`:`Nous te contactons pour fixer le rendez-vous de livraison`)+(PREO.delivery?`, au plus tard le ${PREO.delivery}.`:'.');
@@ -1568,8 +1583,8 @@ async function submitOrder(e){
   const mail3='mailto:'+d.email+'?subject='+enc(`Maison Taleb · Commande n° ${num} confirmée`)+'&body='+enc(body3);
   const wa3='https://wa.me/'+intl(d.telephone)+'?text='+enc(`Bonjour ${d.prenom}, ton acompte de ${ACO} € est bien reçu. Ta commande n° ${num} est confirmée et ta pièce est réservée. Solde à la remise : ${reste} €.\n\nMaison Taleb`);
 
-  /* ② e-mails de secours (FormSubmit) si Google Sheets n'a pas répondu, sur le vrai site uniquement */
-  let sent=!LIVE||viaSheet;
+  /* ② e-mails (FormSubmit) : toujours envoyés sur le vrai site, même si le tableau ne répond pas */
+  const sent=!LIVE;
   if(LIVE&&!sent){
     const auto=`Bonjour ${d.prenom},\n\nTa demande de précommande Maison Taleb est bien reçue. Plus qu'une étape : ta pièce sera réservée dès réception de ton acompte de ${ACO} €.\n\nCOMMANDE N° ${num}\n${itemsTxt}\n${PK?'Retrait au point de collecte : offert':'Livraison Maison Taleb : '+SHIP+' €'}\nTotal : ${total} €\n${PK?'Point de collecte':'Livraison à'} : ${addr}\n\nTON ACOMPTE DE ${ACO} €\n${payTxt}\nMerci d'indiquer exactement cette communication : c'est elle qui nous permet de reconnaître ta commande. Le compte est au nom du fondateur de Maison Taleb.\n\nLA SUITE\n1. Dès réception de ton acompte, ta commande est confirmée.\n2. `+(PREO.close?`Les précommandes ferment le ${PREO.close}, puis ton ensemble est préparé.`:`À la clôture des précommandes, ton ensemble est préparé.`)+`\n3. ${remiseTxt}\n4. Le solde de ${reste} € se règle à la remise de ta pièce.\n\nTu disposes de 14 jours après la remise pour changer d'avis : voir les conditions générales de vente sur le site.\nUne question ? Réponds simplement à cet e-mail.\n\nMaison Taleb\nConstruis ton élégance, pièce par pièce.`;
     const body={'1_ENVOYER_INFOS_VIREMENT_WHATSAPP':wa,'2_ACOMPTE_RECU_EMAIL':mail3,'3_ACOMPTE_RECU_WHATSAPP':wa3,_subject:`Nouvelle commande n° ${num} · ${NA>1?NA+' pièces':p0.name} · acompte en attente`,_template:'table',_captcha:'false',_autoresponse:auto,
