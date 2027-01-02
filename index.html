@@ -1354,7 +1354,7 @@ function openSheet(id){
 }
 function closeSheet(keepLock){ $('#ov').classList.remove('on'); $('#sheet').classList.remove('on'); $('#sheet').setAttribute('aria-hidden','true'); if(!keepLock)lock(false); if(lastFocus&&!keepLock)lastFocus.focus({preventScroll:true}); }
 $('#sheetClose').onclick=()=>closeSheet(); $('#ov').onclick=()=>closeSheet();
-const APPS_URL = ""; /* adresse de l'application Google Sheets (Apps Script) : numérote les commandes 1, 2, 3…, remplit le tableau et compte les visites */
+const APPS_URL = "https://script.google.com/macros/s/AKfycbwmLaOtYIJaVD7afR_q9uFqyRPDfK_Y1ixfGTk4XBwT9gMwsVEWkdLxAiQnnnD3BRuE/exec"; /* adresse de l'application Google Sheets (Apps Script) : numérote les commandes 1, 2, 3…, remplit le tableau et compte les visites */
 /* ===== Statistiques anonymes : compteurs du jour dans Google Sheets. Aucun cookie, aucune donnée personnelle.
    Ouvrir une fois maisontaleb.be/?moi=1 sur son propre téléphone pour ne plus y être compté (?moi=0 pour annuler). ===== */
 const statSrc=()=>{ const q=new URLSearchParams(location.search), x=(document.referrer+' '+navigator.userAgent+' '+(q.get('utm_source')||'')).toLowerCase(); return /tiktok|musical_ly|bytedance/.test(x)?'tiktok':/instagram/.test(x)?'instagram':'autre'; };
